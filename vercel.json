@@ -1,4 +1,11 @@
 {
-  "buildCommand": "mkdir -p dist && cp index.html style.css app.js logo.png brokerage.png dist/",
-  "outputDirectory": "dist"
+  "version": 2,
+  "cleanUrls": true,
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "style.css", "use": "@vercel/static" },
+    { "src": "app.js", "use": "@vercel/static" },
+    { "src": "logo.png", "use": "@vercel/static" },
+    { "src": "brokerage.png", "use": "@vercel/static" }
+  ]
 }
