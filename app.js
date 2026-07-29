@@ -1118,6 +1118,16 @@ function App() {
         finalFormat = [210, heightMm];
       } else {
         // Strict A4 scale-to-fit mode
+        containers.forEach(container => {
+          container.dataset.origHeight = container.style.height;
+          container.dataset.origMaxHeight = container.style.maxHeight;
+          container.dataset.origMinHeight = container.style.minHeight;
+          
+          container.style.height = '1123px';
+          container.style.maxHeight = '1123px';
+          container.style.minHeight = '1123px';
+        });
+
         wrappers.forEach(wrap => {
           wrap.style.transform = 'none';
           wrap.style.transformOrigin = 'initial';
@@ -1142,7 +1152,7 @@ function App() {
         image:        { type: 'jpeg', quality: 0.98 },
         html2canvas:  { scale: 3, useCORS: true, logging: false },
         jsPDF:        { unit: 'mm', format: finalFormat, orientation: 'portrait' },
-        pagebreak:    { mode: ['css', 'legacy'] }
+        pagebreak:    { mode: 'legacy' }
       };
       
       html2pdf()

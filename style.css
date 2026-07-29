@@ -1006,7 +1006,8 @@ textarea:focus {
   width: 100%;
 }
 
-.export-mode .page-separator-label {
+.export-mode .page-separator-label,
+.export-mode .page-break {
   display: none !important;
 }
 
@@ -1016,9 +1017,6 @@ textarea:focus {
 
 .export-mode .page-container {
   width: 794px !important;
-  height: 1123px !important;
-  min-height: 1123px !important;
-  max-height: 1123px !important;
   margin-bottom: 0 !important;
   box-shadow: none !important;
   overflow: hidden !important;
